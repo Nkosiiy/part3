@@ -12,22 +12,18 @@ import java.util.Scanner;
  */
 public class Login {
 
-    private String username;
-    private String password;
-    private String cellNumber;
+    public String username;
+    public String password;
+    public String cellNumber;
 
-    Scanner input = new Scanner(System.in); //scanner for registration/login
+    Scanner input = new Scanner(System.in); // scanner for registration/login
 
-    //check username format
+    // Check username format
     public boolean checkUserName(String username){
-        if(username.contains("_") && username.length() <= 5){
-            return true;
-        } else {
-            return false;
-        }
+        return username.contains("_") && username.length() <= 5;
     }
 
-    //check password complexity
+    // Check password complexity
     public boolean checkPasswordComplexity(String password){
         boolean hasCapital = false;
         boolean hasNumber = false;
@@ -44,26 +40,19 @@ public class Login {
             }
         }
 
-        if(password.length() >= 8 && hasCapital && hasNumber && hasSpecial){
-            return true;
-        } else {
-            return false;
-        }
+        return password.length() >= 8 && hasCapital && hasNumber && hasSpecial;
     }
 
-    //check cellphone format
+    // Check cellphone format
     public boolean checkCellPhoneNumber(String cellNumber){
-        //small student error: length set to 11 instead of 12
-        if(cellNumber.startsWith("+27") && cellNumber.length() == 11){
-            return true;
-        } else {
-            return false;
-        }
+        // SA number must start with +27 and be 12 characters long
+        return cellNumber.startsWith("+27") && cellNumber.length() == 12;
     }
 
-    //registration method
+    // Registration method
     public void performRegistration(){
         System.out.println("\n--- Registration ---");
+
         System.out.print("Enter your username: ");
         String usernameInput = input.nextLine();
 
@@ -73,6 +62,7 @@ public class Login {
         System.out.print("Enter your cell number (+27...): ");
         String cellInput = input.nextLine();
 
+       // my process 
         if(!checkUserName(usernameInput)){
             System.out.println("Username is not correctly formatted, must have underscore and <=5 characters");
             return;
@@ -82,10 +72,11 @@ public class Login {
             return;
         }
         if(!checkCellPhoneNumber(cellInput)){
-            System.out.println("Cell number is incorrect, must start with +27 and be 11 characters long");
+            System.out.println("Cell number is incorrect, must start with +27 and be 12 characters long");
             return;
         }
 
+        // Save registration info
         username = usernameInput;
         password = passwordInput;
         cellNumber = cellInput;
@@ -93,18 +84,15 @@ public class Login {
         System.out.println("Registration successful. Cell number saved.");
     }
 
-    //login check
+    //  my Login check
     public boolean loginUser(String usernameInput, String passwordInput){
-        if(this.username != null && this.username.equals(usernameInput) && this.password.equals(passwordInput)){
-            return true;
-        } else {
-            return false;
-        }
+        return this.username != null && this.username.equals(usernameInput) && this.password.equals(passwordInput);
     }
 
-    //login method
+    //  my Login method
     public void performLogin(){
         System.out.println("\n--- Login ---");
+
         System.out.print("Enter username: ");
         String usernameInput = input.nextLine();
 
@@ -114,17 +102,9 @@ public class Login {
         boolean loginSuccess = loginUser(usernameInput, passwordInput);
 
         if(loginSuccess){
-            System.out.println("Welcome UserFirstName UserLastName, it is great to see you again.");
+            System.out.println("Welcome " + username + ", it is great to see you again.");
         } else {
             System.out.println("Username or password incorrect, please try again.");
         }
-    }
-
-    boolean performRegistration(String kamogelo, String pass123, String string) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    boolean PerformRegistration(String nkosi114, String pass123, String string) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

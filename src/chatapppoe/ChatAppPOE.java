@@ -13,29 +13,36 @@ import java.util.Scanner;
 public class ChatAppPOE {
 
     public static void main(String[] args) {
-        Scanner userInput = new Scanner(System.in); //scanner for user input
-        Login user = new Login(); //our helper class for login and registration
-        int option = 0; //initialize menu choice
+        Scanner userInput = new Scanner(System.in); // scanner for user input
+        Login user = new Login(); // helper class for login and registration
+        int option = 0; // initialize menu choice
 
         System.out.println("Hi there! Welcome to the Chat App!");
 
-        while(option != 3){ //main menu loop
+        while(option != 3){ // main menu loop
             System.out.println("\n--- Main Menu ---");
             System.out.println("1. Register");
             System.out.println("2. Login");
             System.out.println("3. Exit");
             System.out.print("Please enter your choice: ");
-            option = userInput.nextInt();
-            userInput.nextLine(); //consume newline
+
+            if(userInput.hasNextInt()) { // prevent crash on invalid input
+                option = userInput.nextInt();
+                userInput.nextLine(); // consume newline
+            } else {
+                System.out.println("\nInvalid input. Please enter a number.");
+                userInput.nextLine(); // consume invalid input
+                continue;
+            }
 
             switch(option){
                 case 1:
                     System.out.println("\nYou chose: Register");
-                    user.performRegistration(); //call registration method
+                    user.performRegistration(); // call registration method
                     break;
                 case 2:
                     System.out.println("\nYou chose: Login");
-                    user.performLogin(); //call login method
+                    user.performLogin(); // call login method
                     break;
                 case 3:
                     System.out.println("\nExiting Chat App... Bye!");
@@ -46,6 +53,6 @@ public class ChatAppPOE {
             }
         }
 
-        userInput.close(); //close scanner
+        userInput.close(); // close scanner
     }
-}
+}//end of eveything
