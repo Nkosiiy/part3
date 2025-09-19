@@ -21,7 +21,7 @@ public class LoginNGTest {
         Login obj = new Login();
         assertTrue(obj.checkUserName("Nk_1"), "Username with '_' and <=5 chars should be valid");
         assertFalse(obj.checkUserName("Nkosi"), "Username without '_' should be invalid");
-    }
+    }//password checker
 
     @Test
     public void testCheckPasswordComplexity() {
@@ -54,7 +54,7 @@ public class LoginNGTest {
         //registration values
         obj.username = "Nk_1";
         obj.password = "Pass987!";
-        obj.cellNumber = "+27633798334";
+        obj.cellNumber = "+27633798334";//details neded to login
 
         // Test login with correct and incorrect password
         assertTrue(obj.loginUser("Nk_1", "Pass987!"), "Login should succeed with correct credentials");

@@ -27,7 +27,7 @@ public class Login {
     public boolean checkPasswordComplexity(String password){
         boolean hasCapital = false;
         boolean hasNumber = false;
-        boolean hasSpecial = false;
+        boolean hasSpecial = false;//from chat gpt
 
         for(int i = 0; i < password.length(); i++){
             char c = password.charAt(i);
